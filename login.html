@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lumea Auth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f3ef; /* your interior theme */
+}
+
+/* Card */
+.container {
+  width: 380px;
+  background: #fff;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+h1 {
+  font-size: 28px;
+  color: #2c2c2c;
+}
+
+p {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  background: #fafafa;
+}
+
+input:focus {
+  border-color: #b8a38a;
+  outline: none;
+  background: #fff;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #b8a38a;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #a48f78;
+}
+
+/* Toggle links */
+.toggle {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+}
+
+.toggle span {
+  color: #b8a38a;
+  font-weight: bold;
+}
+
+/* hide sections */
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Lumea</h1>
+  <p>AR Interior Shopping Experience</p>
+
+  <!-- LOGIN FORM -->
+  <div id="loginForm">
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <div class="toggle" onclick="showSignup()">
+      New user? <span>Sign up</span>
+    </div>
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div id="signupForm" class="hidden">
+    <input type="text" id="signupUser" placeholder="Create Username">
+    <input type="password" id="signupPass" placeholder="Create Password">
+    <button onclick="signup()">Sign Up</button>
+
+    <div class="toggle" onclick="showLogin()">
+      Already have account? <span>Login</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// switch forms
+function showSignup() {
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("signupForm").classList.remove("hidden");
+}
+
+function showLogin() {
+  document.getElementById("signupForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+}
+
+/* SIGNUP */
+function signup() {
+  let user = document.getElementById("signupUser").value;
+  let pass = document.getElementById("signupPass").value;
+
+  if(!user || !pass) {
+    alert("Fill all fields");
+    return;
+  }
+
+  if(localStorage.getItem(user)) {
+    alert("You are an existing user! Please login.");
+    showLogin();
+    return;
+  }
+
+  localStorage.setItem(user, pass);
+  alert("Signup successful! Please login.");
+  showLogin();
+}
+
+/* LOGIN */
+function login() {
+  let user = document.getElementById("loginUser").value;
+  let pass = document.getElementById("loginPass").value;
+
+  let storedPass = localStorage.getItem(user);
+
+  if(storedPass === pass) {
+    localStorage.setItem("lumea_login", "true");
+    localStorage.setItem("lumea_username", user);
+    window.location.href = "index.html";
+  } else {
+    alert("Invalid username or password");
+  }
+}
+</script>
+
+</body>
+</html>
